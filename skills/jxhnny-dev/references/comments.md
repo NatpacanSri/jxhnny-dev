@@ -1,0 +1,9 @@
+# Inline comments
+
+Draft in friendly Thai teammate language. State the issue and why it matters, suggest a small action. Keep short for simple points. Omit internal IDs, AI report metadata, badges and emoji in public text. Use the user's requested language if different. For complete, verified, single-range replacements use a fenced suggestion block containing only the replacement with exact indentation. Explain larger changes in prose.
+
+Publish only on explicit instruction (including a direct review-and-comment request). Resolve selected numbers, exclusions and wording against the exact private report. Check account, repo, current diff/version, target line and existing pending/published threads before writing. Re-read drifted hunks, skip fixed issues, duplicates and ambiguous anchors. Never attach to an unrelated line or silently fall back to a general comment. Do not expose private notes or unrelated changes.
+
+- GitHub: prefer available review connector with COMMENT, current commit_id, file_comments with path, line and side (RIGHT added/context, LEFT removed), optional start_line/start_side. Batch selected comments. For explicitly requested pending review use supported draft API without submitting, preserving existing drafts.
+- GitLab: create a discussion per selected diff hunk using latest version base_sha, start_sha, head_sha, position_type=text, old_path/new_path and appropriate old_line/new_line. Use supported draft notes when requested. Check provider-specific suggestion syntax and permissions.
+- Verify returned thread IDs/URLs and line placement. Record successes promptly. After timeout or partial failure re-read threads before retrying only missing ones. Report posted, skipped and blocked items with links or actionable drafts. Never approve, request changes formally, resolve discussions, apply suggestions or merge unless separately instructed.

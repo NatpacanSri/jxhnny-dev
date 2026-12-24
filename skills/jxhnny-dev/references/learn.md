@@ -1,0 +1,11 @@
+# Learn from coding and review decisions
+
+Study evidence to propose scoped rules. A request to learn triggers analysis. Persistence requires confirmation of the rule wording and scope unless already explicitly supplied.
+
+1. Establish the requested projects, author identities and time window. Prefer the last six months for an open-ended study, plus older reference modules the user named. Verify author aliases from Git and provider identities. Distinguish authored changes, review comments, merges and generated work. Avoid inferring authorship from repository ownership.
+2. Inspect actual before/after hunks and callers for representative decisions. Look for review comments, follow-up changes and any explicit user corrections. Treat review notes as notes until publication is verified. Identify counterexamples, tool-enforced changes, one-off migrations and repository-specific constraints. Distinguish unavailable evidence from zero matches.
+3. Present concise candidates with context, proposed rule, exception, evidence anchors, confidence and suggested scope. Report sample sizes and skew. Prefer direct preferences over inferred habits. Compare against [standards.md](standards.md), existing private rules and the current project's explicit instructions. Avoid universal rules based on isolated occurrences.
+4. For confirmed changes, keep review exceptions in the relevant finding's decision via [history.md](history.md). Store personal rules in ~/.jxhnny-dev/private/global.md or projects/<host>/<group>/<repo>.md under the same private directory. Validate repository path segments, reject traversal, omit credentials and check resolved paths stay inside the private directory. For ambiguous local-only identities ask for a stable project label. Maintain the private index if needed for discovery.
+5. Re-read the existing file, preserve unrelated rules and reconcile conflicts before writing. Use a private directory and a temporary file with atomic replacement, checking for concurrent edits. Verify the stored rule and summarize what changed. Never copy private code, raw comments, secrets or project identifiers into the shared skill. Update the portable skill only on an explicit request to edit it.
+
+For review-scoped feedback, reconsider earlier waivers when the triggering conditions change. Learning is on demand, with no background collection.

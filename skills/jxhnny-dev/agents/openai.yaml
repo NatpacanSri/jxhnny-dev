@@ -1,0 +1,6 @@
+interface:
+  display_name: "Jxhnny Dev"
+  short_description: "Plan, build, debug, optimize and review frontend work"
+  default_prompt: "Use $jxhnny-dev to review my frontend changes and flag concrete risks."
+policy:
+  allow_implicit_invocation: true
