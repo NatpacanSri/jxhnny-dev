@@ -1,19 +1,11 @@
 # Review delivery
 
-Default to concise Thai with natural English technical terms. Lead with the merge recommendation and decisive reason. Use Request Changes for confirmed blockers, Needs Verification for unresolved material gaps without a confirmed blocker, Approve with Suggestions for nonblocking advice, Approve only with adequate coverage. For partial/local reviews qualify the verdict. Never submit a verdict to a provider merely from this assessment.
+Lead with Request Changes for confirmed blockers, Needs Verification for material gaps, Approve with Suggestions for nonblocking advice or Approve with adequate coverage. Qualify partial reviews. In Thai chat give stable numbers, impact, clickable file/line, remedy and a specific human check when useful. Close with coverage and limitations. Omit empty sections, duplicate drafts and repeated code. Re-review leads with changed statuses and new issues.
 
-Use stable plain numbers across chat, report, history and posting. Order by impact. Give each substantial finding a short behavior-focused headline, clickable path and line at the reviewed revision, trigger → consequence → concrete fix. Add a tiny diff only if clearer. Group small suggestions in a compact table. Include a short "จุดที่อยากให้คุณดูซ้ำ" when judgment is useful, with exact locations, why they matter and a specific check or decision. Keep existing debt and business questions separate. Mention strengths only if specific and useful. End with actual coverage, checks and missing verification. Omit empty headings. When clean say what was checked and what risk remains.
+Write once from the skill directory. Skip persistence on opt-out or unreliable baseline. Pipe one quoted JSON document to `python3 scripts/history.py report HOST/GROUP/REPO pr:123` for Standard/Deep. Quick uses `save` without report. Use the latest revision, complete stable ID set and full base/head SHAs. Include diff_digest for local work. Example shape:
 
-- Must Fix: demonstrated bug/regression, explicit mandatory rule violation, confirmed introduced dead code, or serious maintainability cost with concrete evidence.
-- Should Fix: clear improvement with meaningful cost if deferred.
-- Suggestion: optional refinement. Style preferences alone rarely block.
-- Keep severity distinct from confidence. Label verified vs inferred and provide supporting evidence. Performance findings distinguish measured, high-risk, potential and optional.
+```json
+{"revision":0,"base_sha":"…","head_sha":"…","findings":[{"id":1,"title":"อาการและผลกระทบ","path":"src/List.tsx","line":18,"severity":"should-fix","status":"open","verify":"เงื่อนไข หลักฐาน และความมั่นใจ","fix_hint":"วิธีแก้"}],"report":{"verdict":"Approve with Suggestions","drafts":{"1":"ฝาก…ครับ เพราะ…"},"human":"ไฟล์ บรรทัด และสิ่งที่ควรดูซ้ำ","coverage":"ตรวจอะไรแล้ว ผล และส่วนที่ยังขาด"}}
+```
 
-For Quick, Standard and Deep save one private JSON snapshot after verification unless the user opts out or no reliable revision exists. Read-only dry runs without persistence skip all files. Quick presents results in chat only. Standard and Deep give a short chat answer and a private Markdown report outside the checkout (user's chosen output location or adjacent to private history). Include revision, scope, evidence, confidence, fixes, targeted human checks, verification and paste-ready Thai comments for Must/Should. Follow comments.md for drafts. Do not post automatically.
-
-Example chat entry:
-
-**1. เปลี่ยนแผนกแล้วตารางอาจแสดงข้อมูลเดิม** · ต้องแก้
-`useEmployees.ts:18` — ถ้าเปลี่ยนแผนกแต่ยังอยู่หน้าเดิม key จะไม่เปลี่ยน ให้เพิ่ม `departmentId` ลงใน query key แล้วทดสอบสลับแผนกบนหน้า 2
-
-For re-review lead with changed status by original number, remaining blockers, new findings with new IDs, and checks made against the latest head.
+Use must-fix for concrete blockers, required violations or confirmed new dead code, should-fix for material improvements, suggestion for optional refinements, debt for existing issues and question for unclear intent. Keep severity distinct from confidence. Draft friendly Thai comments for active Must/Should. Human checks optional. Keep metadata fields to 300 characters each. The renderer writes private sibling Markdown with drafts and JSON without them. Never post automatically. See [history](history.md) for conflicts and status changes.
