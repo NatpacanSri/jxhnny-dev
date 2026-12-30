@@ -31,6 +31,10 @@ For explicit Hybrid review requests use [Hybrid](references/hybrid.md) with `mar
 
 When the user asks for Balanced or multi-model delegation use [Balanced](references/balanced.md) when delegation is authorized. Replace the entry marker with `mark MODE --profile balanced`. Workers use the linked marker only. Default to a single agent, including for large PRs.
 
+## Inline review feedback
+
+Across review profiles, include a concrete fix in each inline draft when supported by the code. Add a short code example in that same comment when it helps. Follow [inline drafting](references/comments.md#drafting) before saving drafts or posting authorized feedback.
+
 ## Existing review takes priority
 
 - Rewrite wording: edit selected drafts directly. For posting or updating live comments use only [comments](references/comments.md). Check access first. No new review or coding standards pass.
