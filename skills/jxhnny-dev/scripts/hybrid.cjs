@@ -22,13 +22,12 @@ function visitFile(path,text,old) {
     else if(!before.has(key)) hints.push(loc(n)+' '+reason)
   }
   function visit(n) {
-    if(ts.isPropertyAccessExpression(n) && id(n.name)) {
-      const key = n.name.text
+    if ((ts.isPropertyAccessExpression(n) && id(n.name)) ||
+        (ts.isElementAccessExpression(n) && ts.isStringLiteral(n.argumentExpression))) {
+      const key = (n.name ?? n.argumentExpression).text
       if(old) removed.set(key,loc(n)+' '+n.getText(file).slice(-80))
       else live.add(key)
     }
-    if(!old && ts.isElementAccessExpression(n) && ts.isStringLiteral(n.argumentExpression))
-      live.add(n.argumentExpression.text)
     if(!old && ts.isPropertyAssignment(n) && (id(n.name)||ts.isStringLiteral(n.name))) {
       const key=n.name.text
       if(removed.has(key)) {
