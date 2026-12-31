@@ -190,12 +190,15 @@ def scan_review(path, snapshot, decisions):
     return "\n## ผลตรวจจากสคริปต์\n\n" + "\n".join(lines) + "\n"
 
 
-def handoff(snapshot_path, snapshot, ids, revision, head):
+def handoff(snapshot_path, snapshot, ids, revision, head, base=None):
     """Return only selected comment bodies and anchor candidates. No provider writes."""
     if revision != snapshot["revision"] or head != snapshot["head_sha"]:
         raise ValueError("stale revision or head, reconcile selected hunks")
+    if base is not None and base != snapshot["base_sha"]:
+        raise ValueError("stale base, recheck affected contracts and anchors before handoff")
     rows = selected(snapshot_path, snapshot, ids)["findings"]
     result = {k: snapshot[k] for k in ("revision", "base_sha", "head_sha")}
+    result["base_verified"] = base is not None
     result["comments"] = []
     result["skipped"] = []
     for row in rows:
@@ -217,12 +220,13 @@ def main():
     parser.add_argument("--scan", type=Path)
     parser.add_argument("--revision", type=int)
     parser.add_argument("--head")
+    parser.add_argument("--base", help="current target tip for handoff, full SHA")
     args = parser.parse_args()
     if args.command == "handoff":
         if args.revision is None or not args.head:
             parser.error("handoff requires --revision and --head")
-    elif args.revision is not None or args.head is not None:
-        parser.error("--head and --revision are only for handoff")
+    elif args.revision is not None or args.head is not None or args.base is not None:
+        parser.error("--base, --head and --revision are only for handoff")
     if args.scan and args.command != "report":
         parser.error("--scan requires report")
     if bool(args.ids) != (args.command in ("select", "handoff")):
@@ -245,7 +249,7 @@ def main():
         if not files:
             raise ValueError("no review history for this target")
         if args.command == "handoff":
-            payload = handoff(files[-1], previous, args.ids, args.revision, args.head)
+            payload = handoff(files[-1], previous, args.ids, args.revision, args.head, args.base)
             payload.update(repo=args.repo, target=args.target)
         else:
             payload = selected(files[-1], previous, args.ids)
